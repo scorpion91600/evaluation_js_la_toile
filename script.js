@@ -18,11 +18,16 @@ function getData() {
       // console.log(h1, infoName);
       // h1.textContent = infoName;
       // TODO 1: REMPLIR LE HEADER
+
+let headerContainer = document.querySelector('.header .container');
       let titre = document.getElementById('nom-journal')
       console.log(titre);
       let infoName = data.journal.nomJournal
       console.log(titre, infoName);
       titre.textContent = infoName;
+      let logo = data.journal.logo;
+      let logoHTML = `<img src="${logo}" alt="Logo ${infoName}" id="header-logo">`;
+      headerContainer.insertAdjacentHTML("afterbegin", logoHTML);
 
 
       let accroche = document.getElementById('phrase-accroche')
@@ -366,66 +371,114 @@ function getData() {
 
       // TODO 7: REMPLIR LE CALL TO ACTION
 
+
+
+      let ctaContainer = document.getElementById('call-to-action');
+      let texteAppelAction = data.journal.texteAppelAction;
+
+      let ctaHTML = `
+  <p>${texteAppelAction}</p>
+  <button class="cta-button" id="cta-btn">S'inscrire à la newsletter</button>
+`;
+
+      ctaContainer.insertAdjacentHTML("beforeend", ctaHTML);
+
+
       /// FIN DU CODE
 
       // BONUS 1 : Alert sur le bouton CTA
 
+
+
+      let ctaButton = document.getElementById('cta-btn');
+
+      ctaButton.addEventListener("click", function () {
+        alert("Merci pour votre inscription à notre newsletter ! Vous allez recevoir les dernières actualités sur la cybersécurité.");
+      });
+
+
       // BONUS 2 : Filtrage par thème
-      let buttonRansomware = document.getElementById('btn-Ransomware');
-      let buttonInterview = document.getElementById('btn-Interview');
-      let buttonConseils = document.getElementById('btn-Conseils');
-      let buttonAnalyse = document.getElementById('btn-Analyse');
-      let buttonSensibilisation = document.getElementById('btn-Sensibilisation');
-      console.log(buttonAnalyse);
-      console.log(buttonConseils);
-      console.log(buttonInterview);
-      console.log(buttonRansomware);
+      let articleGrilleContainer = document.getElementById('articles-grid');
+      let articles = data.journal.articles;
+      let themes = data.journal.themes;
 
-      themeCard = data.journal.themes;
-      let articleGrilleContainer = document.getElementById('articles-grid')
-      let themeArticle = data.theme;
 
-      buttonRansomware.addEventListener("click", function () {
-        let themeFiltre = "Ransomware";
+      function afficherArticles(articlesFiltres) {
+
         articleGrilleContainer.innerHTML = '';
 
-        articleFiltre.forEach(filtre => {
-          if (filtre.theme == themeFiltre) {
-            articlecard(filtre);
+        articlesFiltres.forEach(article => {
+          let cardArticle = `
+      <div class="article-card">
+        <img src="${article.image}" alt="${article.titre}">
+        <div class="article-content">
+          <a class="theme-badge" href="">${article.theme}</a>
+          <h3>${article.titre}</h3>
+          <h4 class="article-author">${article.auteur}</h4>
+        </div>
+      </div>
+    `;
+          articleGrilleContainer.insertAdjacentHTML("beforeend", cardArticle);
+        });
+      }
+
+      themes.forEach(theme => {
+        let bouton = document.getElementById(`btn-${theme.nom}`);
+
+        bouton.addEventListener("click", function () {
+
+
+          document.querySelectorAll('.nav-theme-btn').forEach(btn => {
+            btn.classList.remove('active');
+          });
+
+
+          if (this.classList.contains('active')) {
+            this.classList.remove('active');
+            afficherArticles(articles);
+          } else {
+
+            this.classList.add('active');
+
+            let articlesFiltres = articles.filter(article => {
+              return article.theme === theme.nom;
+            });
+
+            afficherArticles(articlesFiltres);
           }
         });
-      }); 
+      });
 
 
 
 
 
-//  let articlecard = data.journal.articles;
-//       articlecard.forEach(data => {
+      //  let articlecard = data.journal.articles;
+      //       articlecard.forEach(data => {
 
 
-//         let articleGrilleContainer = document.getElementById('articles-grid')
-//         let titreArticle = data.titre;
-//         let dateArticle = data.date;
-//         console.log(dateArticle);
+      //         let articleGrilleContainer = document.getElementById('articles-grid')
+      //         let titreArticle = data.titre;
+      //         let dateArticle = data.date;
+      //         console.log(dateArticle);
 
-//         let themeArticle = data.theme;
-//         let imageArticle = data.image;
-//         let auteurArticle = data.auteur;
-//         let cardArticle = `
-// <div class="article-card">
-//                <img  src="${imageArticle}" alt="${titreArticle}">
-//                <div class="article-content">
-//                   <a class="theme-badge" href="">${themeArticle}</a>
-//                   <h3>${titreArticle}</h3>
-//                   <h4 class="article-author">${auteurArticle}</h4>
-                  
-//                </div>
-//             </div
-// `
+      //         let themeArticle = data.theme;
+      //         let imageArticle = data.image;
+      //         let auteurArticle = data.auteur;
+      //         let cardArticle = `
+      // <div class="article-card">
+      //                <img  src="${imageArticle}" alt="${titreArticle}">
+      //                <div class="article-content">
+      //                   <a class="theme-badge" href="">${themeArticle}</a>
+      //                   <h3>${titreArticle}</h3>
+      //                   <h4 class="article-author">${auteurArticle}</h4>
 
-//         articleGrilleContainer.insertAdjacentHTML("beforeend", cardArticle);
-//       });
+      //                </div>
+      //             </div
+      // `
+
+      //         articleGrilleContainer.insertAdjacentHTML("beforeend", cardArticle);
+      //       });
 
 
 

@@ -1,7 +1,7 @@
 {
   "journal": {
     "nomJournal": "CyberSecurity Watch",
-    "logo": "assets/images/logo.svg",
+    "logo": "assets/images/logo.png",
     "phraseAccroche": "Votre source d'informations sur la cybersécurité et la protection des données",
     "texteAppelAction": "Inscrivez-vous à notre newsletter pour rester protégé en ligne !",
     "articlePrincipal": {
@@ -41,7 +41,7 @@
         "titre": "Analyse des cyberattaques les plus courantes en 2024",
         "date": "28 Mars 2024",
         "theme": "Analyse",
-        "image": "assets/images/image2.png",
+        "image": "assets/images/image5.png",
         "popularite": 95,
         "auteur": "leo"
       },
@@ -49,7 +49,7 @@
         "titre": "L'importance de la sensibilisation à la sécurité informatique dans les organisations",
         "date": "20 Mars 2024",
         "theme": "Sensibilisation",
-        "image": "assets/images/image3.jpg",
+        "image": "assets/images/image6.png",
         "popularite": 14,
         "auteur": "max"
       }
